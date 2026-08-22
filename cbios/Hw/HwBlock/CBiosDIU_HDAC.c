@@ -326,7 +326,7 @@ static CBIOS_VOID cbDIU_HDAC_SetHDAudioCapability(PCBIOS_EXTENSION_COMMON pcbe,
     HDACConvertCapRegValue.Stereo = bSupportStero? 1 : 0;
     HDACConvertCapRegMask.Value = 0xFFFFFFFF;
     HDACConvertCapRegMask.Stereo = 0;
-    if ((pcbe->SVID == 0x3A05) && (pcbe->SSID == 0x2001))//patch for cvte,hardcode max number of channels that widgets support to 2
+    if ((pcbe->SVID == 0x3A05) && ((pcbe->SSID == 0x2001) || (pcbe->SSID == 0x2002)))//patch for cvte,hardcode max number of channels that widgets support to 2
     {
         HDACConvertCapRegValue.Chan_Count_Ext = 0;
         HDACConvertCapRegMask.Chan_Count_Ext = 0;
@@ -737,23 +737,6 @@ CBIOS_U32 cbDIU_HDAC_GetChannelNums(PCBIOS_VOID pvcbe, CBIOS_MODULE_INDEX HDACMo
     HDACModeRespRegMask.Value = 0xFFFFFFFF;
     HDACModeRespRegMask.HD_AUDIO_MODE_SELECT = 0;
     cbMMIOWriteReg32(pcbe, HDAC_REG_MODE_RESP[HDACModuleIndex], HDACModeRespRegValue.Value, HDACModeRespRegMask.Value);
-
-    HDACChStatusCtrlRegValue.Value = 0;
-    HDACChStatusCtrlRegMask.Value = 0xFFFFFFFF;
-    HDACChStatusCtrlRegMask.Codec_Type = 0;
-    if(HDACModuleIndex == CBIOS_MODULE_INDEX1)
-    {
-        HDACChStatusCtrlRegValue.Codec_Type = 0;
-    }
-    else if(HDACModuleIndex == CBIOS_MODULE_INDEX2)
-    {
-        HDACChStatusCtrlRegValue.Codec_Type = 3;
-    }
-    else if(HDACModuleIndex == CBIOS_MODULE_INDEX3)
-    {
-        HDACChStatusCtrlRegValue.Codec_Type = 4;
-    }
-    cbMMIOWriteReg32(pcbe, HDAC_REG_CHSTATUS_CTRL[HDACModuleIndex], HDACChStatusCtrlRegValue.Value, HDACChStatusCtrlRegMask.Value);
 
     // step 1. read out stream format
     HDACReadSelRegValue.Value = 0;

@@ -515,9 +515,10 @@ static CBIOS_VOID cbHDMIMonitor_SetAudioInfoFrame(PCBIOS_EXTENSION_COMMON pcbe, 
         return;
     }
 
-    NumofChannels = cbDIU_HDAC_GetChannelNums(pcbe, HDACModuleIndex);
+    //NumofChannels = cbDIU_HDAC_GetChannelNums(pcbe, HDACModuleIndex);
+    NumofChannels = 1;      // 2 Channels
 
-    if ((pcbe->SVID == 0x3A05) && (pcbe->SSID == 0x2001))
+    if ((pcbe->SVID == 0x3A05) && ((pcbe->SSID == 0x2001) || (pcbe->SSID == 0x2002)))
     {
         if(NumofChannels != 1)
         {

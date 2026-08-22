@@ -195,6 +195,18 @@ static void vidmm_init_segments_e3k(adapter_t *adapter)
         segment = mm_mgr->segment + i;
         segment->lock         = zx_create_mutex();
         segment->secure_lock  = zx_create_mutex();
+
+        segment->mtrr_reg = -1;
+        if (segment->flags.local && segment->flags.mtrr) {
+            /* On DST, the driver may reserve some memory for video,
+            * so the size is not power of two, which may cause MTRR issues.
+            * Just add 1MiB alignment here to bypass it.
+            */
+            unsigned long size = (((segment->size > adapter->visible_local_memory_size) ? adapter->visible_local_memory_size : segment->size) + 0xFFFFF) & (~0xFFFFF); // 1MiB align
+
+            segment->mtrr_reg = zx_mtrr_add(segment->phys_addr_start + adapter->vidmm_bus_addr, size);
+        }
+
         for(priority = 0; priority < PALL; priority++)
         {
             list_init_head(&segment->pagable_resident_list[priority]);
@@ -233,6 +245,14 @@ static void vidmm_fini_segments_e3k(adapter_t *adapter)
             if (segment->mem_ra)
                 segment->mem_ra->release(segment->mem_ra);
             zx_mutex_unlock(segment->lock);
+
+            if (segment->mtrr_reg >= 0) {
+                unsigned long size = (((segment->size > adapter->visible_local_memory_size) ? adapter->visible_local_memory_size : segment->size) + 0xFFFFF) & (~0xFFFFF); // 1MiB align
+
+                zx_mtrr_del(segment->mtrr_reg, segment->phys_addr_start + adapter->vidmm_bus_addr, size);
+                segment->mtrr_reg = -1;
+            }
+
             if (segment->lock)
                 zx_destroy_mutex(segment->lock);
             if (segment->secure_lock)

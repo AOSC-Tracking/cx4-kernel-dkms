@@ -499,7 +499,8 @@ static CBIOS_VOID cbDPMonitor_SetAudioInfoFrame(PCBIOS_EXTENSION_COMMON pcbe, PC
         return;
     }
 
-    NumofChannels = cbDIU_HDAC_GetChannelNums(pcbe, HDACModuleIndex);
+    //NumofChannels = cbDIU_HDAC_GetChannelNums(pcbe, HDACModuleIndex);
+    NumofChannels = 1;      // 2 Channels
 
     ucAAIData[0] = 0;       // SDP ID (Must same with Audio Stream)
     ucAAIData[1] = 0x84;	// Inforframe Type = 0x84

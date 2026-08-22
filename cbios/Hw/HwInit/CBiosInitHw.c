@@ -1965,7 +1965,14 @@ CBIOS_STATUS cbInitChip(PCBIOS_VOID pvcbe)
 
     if ((pcbe->ChipID == CHIPID_CNE001) && (pcbe->SysBiosInfo.bBgaPatchChip || pcbe->DriverFlags.bBgaPatchCPU))
     {
-        pcbe->bNeedBgaPatch = cbDevNeedBgaPatch(pcbe, pcbe->DeviceMgr.SupportDevices);
+        if ((pcbe->SVID == 0x17AA) && (pcbe->SSID == 0x351E))
+        {
+            pcbe->bNeedBgaPatch = cbDevNeedBgaPatch(pcbe, pcbe->DeviceMgr.SupportDevices);
+        }
+        else
+        {
+            pcbe->bNeedBgaPatch = CBIOS_TRUE;
+        }
     }
 
     //Enable linear address access.

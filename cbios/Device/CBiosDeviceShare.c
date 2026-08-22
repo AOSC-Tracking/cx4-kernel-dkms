@@ -859,7 +859,7 @@ CBIOS_STATUS cbGetDeviceELD(PCBIOS_VOID pvcbe, CBIOS_ACTIVE_TYPE DeviceType, PCB
         {
             for (i = 0; i < pELD->ELD_Data.SAD_Count; i++)
             {
-                *(pEldPayLoad++) = pMonitorAttrib->CEA_SADs[i][0];
+                *(pEldPayLoad++) = (pMonitorAttrib->CEA_SADs[i][0] & 0xF8) | 0x01; // Set Bit2~0(Max_num_channels-1) = 1, 2 Channels
                 *(pEldPayLoad++) = pMonitorAttrib->CEA_SADs[i][1];
                 *(pEldPayLoad++) = pMonitorAttrib->CEA_SADs[i][2];
                 Length += 3;

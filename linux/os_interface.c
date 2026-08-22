@@ -2480,6 +2480,16 @@ void zx_iounmap(void *map_address)
 int zx_mtrr_add(unsigned long start, unsigned long size)
 {
     int reg = -1;
+    if (size == 0)
+        return reg;
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,9,0)
+    reg = arch_io_reserve_memtype_wc(start, size);
+    if (reg)
+    {
+        zx_info("set memtype to wc failed: %d\n", reg);
+    }
+#endif
 
 #ifdef CONFIG_MTRR
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4,3,0)
@@ -2500,6 +2510,8 @@ int zx_mtrr_add(unsigned long start, unsigned long size)
 int zx_mtrr_del(int reg, unsigned long base, unsigned long size)
 {
     int err = -1;
+    if (size == 0)
+        return err;
 
 #ifdef CONFIG_MTRR
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4,3,0)
@@ -2510,6 +2522,9 @@ int zx_mtrr_del(int reg, unsigned long base, unsigned long size)
     err = 0;
 #endif
 
+#endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4,9,0)
+    arch_io_free_memtype_wc(base, size);
 #endif
 
     return err;
@@ -2595,7 +2610,11 @@ int zx_query_platform_caps(void *pdev, platform_caps_t *caps)
 
 void *zx_pages_memory_swapout(struct os_pages_memory *pages_memory)
 {
+#if DRM_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
     struct file          *file_storage = shmem_file_setup("zx gmem", pages_memory->size, 0);
+#else
+    struct file          *file_storage = shmem_file_setup("zx gmem", pages_memory->size, EMPTY_VMA_FLAGS);
+#endif
     struct address_space *file_addr_space;
     struct page          **pages;
     struct page          *src_page, *dst_page;

@@ -128,6 +128,7 @@ typedef struct vidmm_segment
     struct os_mutex            *secure_lock;
     struct range_allocator      *mem_ra;
 
+    int mtrr_reg; //used in x86 when mtrr bit in flag.
 }vidmm_segment_t;
 
 typedef struct _vidmm_allocation_flag

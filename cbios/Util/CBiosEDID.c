@@ -5055,6 +5055,14 @@ static CBIOS_BOOL cbEDIDModule_ValidateTiming(PCBIOS_EDID_STRUCTURE_DATA pEDIDSt
                 return CBIOS_FALSE;
             }
         }
+
+        if ((!cbStrnCmp(pMonitorAttrib->MonitorID, (CBIOS_UCHAR*)"HKC3400", 7)) && (!cbStrnCmp(pMonitorAttrib->MonitorName, (CBIOS_UCHAR*)"CG343U", 6)))
+        {
+            if (cbEDIDModule_MatchTiming(pTiming, 3440, 1440, 10000, 0))
+            {
+                return CBIOS_FALSE;
+            }
+        }
     }
 
     return CBIOS_TRUE;

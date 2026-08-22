@@ -574,7 +574,7 @@ CBIOS_U32  cbMode_GetTimingSignal(PCBIOS_VOID pvcbe, CBIOS_ACTIVE_TYPE Device, C
         {
             OutSignal = CBIOS_YCBCR420OUTPUT;
         }
-        else if((pcbe->SVID == 0x206E && pcbe->SSID == 0x1028) &&
+        else if(((pcbe->SVID == 0x206E && pcbe->SSID == 0x1028) || (pcbe->SVID == 0x3A05 && pcbe->SSID == 0x2002 && Device == CBIOS_TYPE_DP1)) &&
             (pTiming->XRes >= 3840 && pTiming->YRes >= 2160 && pTiming->RefreshRate >= 5900))
         {
             OutSignal = CBIOS_YCBCR420OUTPUT;

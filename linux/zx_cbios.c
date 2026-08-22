@@ -533,17 +533,22 @@ int disp_wait_for_vblank(disp_info_t* disp_info, int pipe, int timeout)
 static int is_bga_patch_cpu(disp_info_t *disp_info)
 {
     adapter_info_t*  adapter_info = disp_info->adp_info;
-    unsigned int lo, hi;
+    unsigned int lo_112, hi_112;
+    unsigned int lo_1205, hi_1205;
     int ret = 0;
 
     if (adapter_info->chip_id == CHIP_CNE001)
     {
-        rdmsr(0x112, lo, hi);
-        zx_info("read msr 0x112 hi = 0x%x, lo = 0x%x.\n", hi, lo);
-        if ((hi == 0) && (lo == 0x25))
+        rdmsr(0x112, lo_112, hi_112);
+        rdmsr(0x1205, lo_1205, hi_1205);
+        zx_info("read msr 0x112  hi = 0x%x, lo = 0x%x.\n", hi_112, lo_112);
+        zx_info("read msr 0x1205 hi = 0x%x, lo = 0x%x.\n", hi_1205, lo_1205);
+        if ((hi_112 == 0) && (lo_112 == 0x25) && ((lo_1205 & 0x10000) == 0))
         {
             ret = 1;
         }
+        zx_info("skip msr check, always return FALSE!\n");
+        ret = 0;
     }
 
     return ret;

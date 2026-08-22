@@ -61,13 +61,24 @@ static void disp_info_pre_init(disp_info_t*  disp_info)
     adapter_info_t*  adapter_info = disp_info->adp_info;
     unsigned long long scrn_base = 0;
 
+#if DRM_VERSION_CODE < KERNEL_VERSION(7, 0, 0)
     scrn_base = screen_info.lfb_base;
-    
+
 #ifdef VIDEO_CAPABILITY_64BIT_BASE
     if(screen_info.capabilities & VIDEO_CAPABILITY_64BIT_BASE)
     {
         scrn_base |= (unsigned long long)screen_info.ext_lfb_base << 32;
     }
+#endif
+#else
+    scrn_base = sysfb_primary_display.screen.lfb_base;
+
+#ifdef VIDEO_CAPABILITY_64BIT_BASE
+    if(sysfb_primary_display.screen.capabilities & VIDEO_CAPABILITY_64BIT_BASE)
+    {
+        scrn_base |= (unsigned long long)sysfb_primary_display.screen.ext_lfb_base << 32;
+    }
+#endif
 #endif
 
     zx_info("Screen info base = 0x%lx.\n", scrn_base);
@@ -789,7 +800,7 @@ int  disp_init_psr(disp_info_t* disp_info)
 void disp_set_fast_detect(disp_info_t  *disp_info)
 {
     if(disp_info->adp_info && 
-        disp_info->adp_info->sub_sys_id == 0x2001 && 
+        ((disp_info->adp_info->sub_sys_id == 0x2001) || (disp_info->adp_info->sub_sys_id == 0x2002)) && 
         disp_info->adp_info->sub_sys_vendor_id == 0x3A05)
     {
         zx_info("Enable fast detect for OS polling connector.\n");
