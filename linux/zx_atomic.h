@@ -20,13 +20,17 @@
 
 #if DRM_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+struct drm_atomic_commit* zx_atomic_state_alloc(struct drm_device *dev);
+void zx_atomic_state_clear(struct drm_atomic_commit *s);
+void zx_atomic_state_free(struct drm_atomic_commit *s);
+void zx_atomic_helper_commit_tail(struct drm_atomic_commit *old_state);
+#else
 struct drm_atomic_state* zx_atomic_state_alloc(struct drm_device *dev);
-
 void zx_atomic_state_clear(struct drm_atomic_state *s);
-
 void zx_atomic_state_free(struct drm_atomic_state *s);
-
 void zx_atomic_helper_commit_tail(struct drm_atomic_state *old_state);
+#endif
 
 #endif
 

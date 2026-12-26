@@ -459,7 +459,9 @@ int disp_suspend(struct drm_device *dev)
     zx_card_t  *zx = dev->dev_private;
     disp_info_t *disp_info = (disp_info_t *)zx->disp_info;
     int ret = 0;
-#if DRM_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    struct drm_atomic_commit *state;
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
     struct drm_atomic_state *state;
 #endif
 
@@ -547,7 +549,11 @@ void disp_post_resume(struct drm_device *dev)
     zx_card_t  *zx = dev->dev_private;
     disp_info_t *disp_info = (disp_info_t *)zx->disp_info;
 #if DRM_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    struct drm_atomic_commit *state = disp_info->modeset_restore_state;
+#else
     struct drm_atomic_state *state = disp_info->modeset_restore_state;
+#endif
     struct drm_crtc_state *crtc_state;
     struct drm_plane_state *plane_state;
     struct drm_modeset_acquire_ctx ctx;
@@ -612,6 +618,11 @@ void disp_post_resume(struct drm_device *dev)
     if (ret)
     {
         drm_atomic_state_free(state);
+    }
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    if (state)
+    {
+        drm_atomic_commit_put(state);
     }
 #else
     if (state)

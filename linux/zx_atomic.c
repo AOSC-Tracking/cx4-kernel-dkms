@@ -18,11 +18,19 @@
 
 #if DRM_VERSION_CODE >= KERNEL_VERSION(4, 8, 0)
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+struct drm_atomic_commit* zx_atomic_state_alloc(struct drm_device *dev)
+#else
 struct drm_atomic_state* zx_atomic_state_alloc(struct drm_device *dev)
+#endif
 {
     zx_ato_state_t *state = zx_calloc(sizeof(zx_ato_state_t));
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    if (!state || drm_atomic_commit_init(dev, &state->base_ato_state) < 0)
+#else
     if (!state || drm_atomic_state_init(dev, &state->base_ato_state) < 0)
+#endif
     {
         zx_free(state);
         return NULL;
@@ -31,22 +39,42 @@ struct drm_atomic_state* zx_atomic_state_alloc(struct drm_device *dev)
     return &state->base_ato_state;
 }
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+void zx_atomic_state_clear(struct drm_atomic_commit *s)
+#else
 void zx_atomic_state_clear(struct drm_atomic_state *s)
+#endif
 {
     zx_ato_state_t *state = to_zx_atomic_state(s);
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    drm_atomic_commit_default_clear(s);
+#else
     drm_atomic_state_default_clear(s);
+#endif
 }
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+void zx_atomic_state_free(struct drm_atomic_commit *s)
+#else
 void zx_atomic_state_free(struct drm_atomic_state *s)
+#endif
 {
     zx_ato_state_t *state = to_zx_atomic_state(s);
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    drm_atomic_commit_default_release(s);
+#else
     drm_atomic_state_default_release(s);
+#endif
     zx_free(state);
 }
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_update_crtc_sink(struct drm_atomic_commit *old_state)
+#else
 static void zx_update_crtc_sink(struct drm_atomic_state *old_state)
+#endif
 {
-    struct drm_crtc *crtc;
+   struct drm_crtc *crtc;
     struct drm_crtc_state *old_crtc_state, *new_crtc_state;
     zx_crtc_state_t *new_zx_crtc_state;
     struct drm_connector_state *new_conn_state, *old_conn_state;
@@ -100,7 +128,11 @@ static void zx_update_crtc_sink(struct drm_atomic_state *old_state)
     }
 }
 
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+void zx_atomic_helper_commit_tail(struct drm_atomic_commit *old_state)
+#else
 void zx_atomic_helper_commit_tail(struct drm_atomic_state *old_state)
+#endif
 {
     struct drm_device *dev = old_state->dev;
     zx_card_t*  zx_card = dev->dev_private;

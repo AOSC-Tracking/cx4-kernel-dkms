@@ -90,7 +90,9 @@ static void zx_crtc_destroy_state(struct drm_crtc *crtc, struct drm_crtc_state *
     zx_free(state);
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static int zx_crtc_helper_check(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static int zx_crtc_helper_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
 #else
 static int zx_crtc_helper_check(struct drm_crtc *crtc, struct drm_crtc_state *new_crtc_state)
@@ -213,7 +215,9 @@ static void zx_crtc_helper_enable(struct drm_crtc *crtc)
     zx_crtc_dpms_onoff_helper(crtc, 1);
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_crtc_atomic_enable(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static void zx_crtc_atomic_enable(struct drm_crtc *crtc, struct drm_atomic_state *state)
 #else
 static void zx_crtc_atomic_enable(struct drm_crtc *crtc, struct drm_crtc_state *old_crtc_state)
@@ -226,7 +230,9 @@ static void zx_crtc_atomic_enable(struct drm_crtc *crtc, struct drm_crtc_state *
     zx_crtc_dpms_onoff_helper(crtc, 1);
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_crtc_atomic_disable(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static void zx_crtc_atomic_disable(struct drm_crtc *crtc, struct drm_atomic_state *state)
 #else
 static void zx_crtc_atomic_disable(struct drm_crtc *crtc, struct drm_crtc_state *old_crtc_state)
@@ -316,7 +322,9 @@ static void zx_crtc_update_lut(struct drm_crtc_state *crtc_state)
     zx_free(gamma);
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_crtc_atomic_begin(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static void zx_crtc_atomic_begin(struct drm_crtc *crtc, struct drm_atomic_state *state)
 #else
 static void zx_crtc_atomic_begin(struct drm_crtc *crtc, struct drm_crtc_state *old_crtc_state)
@@ -403,7 +411,9 @@ End:
     return need_wait;
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_crtc_atomic_flush(struct drm_crtc *crtc, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
 static void zx_crtc_atomic_flush(struct drm_crtc *crtc, struct drm_atomic_state *state)
 #else
 static void zx_crtc_atomic_flush(struct drm_crtc *crtc, struct drm_crtc_state *old_crtc_state)

@@ -1304,7 +1304,11 @@ static void __zx_restore_drm_connector_state(struct drm_connector *connector,
 {
     int ret = 0;
     struct drm_device *dev = connector->dev;
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    struct drm_atomic_commit *state = drm_atomic_commit_alloc(dev);
+#else
     struct drm_atomic_state *state = drm_atomic_state_alloc(dev);
+#endif
     struct drm_crtc *crtc = connector->encoder->crtc;
     struct drm_plane *plane = crtc->primary;
     struct drm_plane *cursor_plane = crtc->cursor;
@@ -1359,7 +1363,9 @@ static void __zx_restore_drm_connector_state(struct drm_connector *connector,
     ret = drm_atomic_commit(state);
 
 out:
-#if DRM_VERSION_CODE >= KERNEL_VERSION(4, 10, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    drm_atomic_commit_put(state);
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(4, 10, 0)
     drm_atomic_state_put(state);
 #else
     drm_atomic_state_free(state);
