@@ -1254,7 +1254,7 @@ static void krnl_update_device_info(void *data, void *dev, unsigned long pid, un
 
     device->pid = pid;
     device->tid = tid;
-    zx_strncpy(device->pname, pname, sizeof(device->pname));
+    zx_strscpy(device->pname, pname, sizeof(device->pname));
 }
 
 static void krnl_dump_hang_info_flag(void *data, int flag)
