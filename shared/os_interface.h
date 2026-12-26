@@ -103,7 +103,7 @@ extern void  ZX_API_CALL zx_byte_copy(char* dst, char* src, int len);
 extern int   zx_strcmp(const char *, const char *);
 extern char* zx_strcpy(char *, const char *);
 extern int   zx_strncmp(const char *, const char *, unsigned long);
-extern char* zx_strncpy(char *, const char *, unsigned long);
+extern long int zx_strscpy(char *, const char *, unsigned long);
 extern unsigned long zx_strlen(char *s);
 extern char* zx_strsep(char **s, const char *ct);
 

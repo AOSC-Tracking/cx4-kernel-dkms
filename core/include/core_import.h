@@ -46,7 +46,7 @@ extern krnl_import_func_list_t *zx;
 #define zx_strcmp                        zx->strcmp
 #define zx_strcpy                        zx->strcpy
 #define zx_strncmp                       zx->strncmp
-#define zx_strncpy                       zx->strncpy
+#define zx_strscpy                       zx->strscpy
 #define zx_strlen                        zx->strlen
 #define zx_strsep                        zx->strsep
 #define zx_read64                        zx->read64

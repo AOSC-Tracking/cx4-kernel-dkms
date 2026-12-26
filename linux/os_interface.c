@@ -220,9 +220,9 @@ int   zx_strncmp(const char *s1, const char *s2, unsigned long count)
     return strncmp(s1, s2, count);
 }
 
-char* zx_strncpy(char *d, const char *s, unsigned long count)
+long int zx_strscpy(char *d, const char *s, unsigned long count)
 {
-    return strncpy(d, s, count);
+    return strscpy(d, s, count);
 }
 
 unsigned long zx_strlen(char *s)
@@ -506,7 +506,7 @@ void ZX_API_CALL zx_cb_vdbgprint(int enable, unsigned int print_level, const cha
     if(prefix)
     {
         prefix_len = zx_strlen((char*)prefix);
-        zx_strncpy(buffer, prefix, prefix_len);
+        zx_strscpy(buffer, prefix, prefix_len);
     }
 
     va_start(args, msg);
@@ -1607,7 +1607,7 @@ void zx_get_current_pname(char *pname, int size)
 
     get_task_comm(buf, current);
 
-    zx_strncpy(pname, buf, size);
+    zx_strscpy(pname, buf, size);
 }
 
 static void zx_flush_page_cache(struct page *pages, unsigned int flush_size)

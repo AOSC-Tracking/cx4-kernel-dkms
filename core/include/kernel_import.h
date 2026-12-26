@@ -310,7 +310,7 @@ typedef struct
     char* (*strcpy)(char *d, const char *s);
     char *(*strsep)(char **s, const char *ct);
     int   (*strncmp)(const char *s1, const char *s2, unsigned long count);
-    char* (*strncpy)(char *d, const char *s, unsigned long count);
+    long int (*strscpy)(char *d, const char *s, unsigned long count);
     unsigned long (*strlen)(char *s);
 
 /****************************** IO access functions*********************************/

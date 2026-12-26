@@ -477,7 +477,7 @@ TRACE_EVENT(zxgfx_begin_section,
     ),
 
     TP_fast_assign(
-        strncpy(__entry->desc, desc, 32);
+        strscpy(__entry->desc, desc, 32);
     ),
 
     TP_printk("begin=%s", __entry->desc)
@@ -508,7 +508,7 @@ TRACE_EVENT(zxgfx_counter,
     ),
 
     TP_fast_assign(
-        strncpy(__entry->desc, desc, 32);
+        strscpy(__entry->desc, desc, 32);
         __entry->value = value;
     ),
 
