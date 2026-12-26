@@ -727,6 +727,9 @@ int zx_ioctl_render(struct drm_device *dev, void *data,struct drm_file *filp)
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4,10,0)
         zx_dma_fence_array = zx_dma_fence_array_create(total_num_wait_fence, wait_fences, context->id, ++context->sync_seq, false);
         b->wait_dma_fence = &zx_dma_fence_array->base;
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(7,2,0)
+        dma_fence_array = dma_fence_array_create(total_num_wait_fence, wait_fences, context->id, ++context->sync_seq);
+        b->wait_dma_fence = &dma_fence_array->base;
 #else
         dma_fence_array = dma_fence_array_create(total_num_wait_fence, wait_fences, context->id, ++context->sync_seq, false);
         b->wait_dma_fence = &dma_fence_array->base;
