@@ -758,7 +758,7 @@ FAIL:
  *
  * This function can perform HDMI HPD unplug:
  *
- *	echo 0x80002 > /sys/kernel/debug/dri/0/zx/connectors/HDMI-A-1/hpd_trigger
+ *    echo 0x80002 > /sys/kernel/debug/dri/0/zx/connectors/HDMI-A-1/hpd_trigger
  *
  */
 static ssize_t zx_debugfs_trig_hotplug(struct file *f, const char __user *buf, size_t size, loff_t *pos)

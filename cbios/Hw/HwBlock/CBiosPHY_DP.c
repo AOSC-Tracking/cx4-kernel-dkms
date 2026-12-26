@@ -1460,13 +1460,18 @@ CBIOS_VOID cbPHY_DP_DualModeOnOff(PCBIOS_VOID pvcbe, CBIOS_MODULE_INDEX DPModule
                     DPSwingRegValue.DP1_SW_swing = bCne001 ? 0x24 : 0x3C;
                     DPSwingRegValue.DP1_SW_pp = bCne001 ? 3 : 9;
                 }
+                else if((pcbe->SVID == 0x17AA) && (pcbe->SSID == 0x3521) && (ClockFreq < 2000000))
+                {
+                    DPSwingRegValue.DP1_SW_swing = bCne001 ? 0xB : 0x3C;
+                    DPSwingRegValue.DP1_SW_pp = bCne001 ? 3 : 9;
+                }
                 else
                 {
                     DPSwingRegValue.DP1_SW_swing = bCne001 ? 0x29 : 0x3C;
                     DPSwingRegValue.DP1_SW_pp = bCne001 ? 4 : 9;
                 }
                 DPSwingRegValue.DP1_SW_post_cursor = 0;
-                
+
                 DPSwingRegMask.Value = 0xFFFFFFFF;
                 DPSwingRegMask.enable_SW_swing_pp = 0;
                 DPSwingRegMask.SW_swing_SW_PP_SW_post_cursor_load_index = 0;
@@ -1477,7 +1482,14 @@ CBIOS_VOID cbPHY_DP_DualModeOnOff(PCBIOS_VOID pvcbe, CBIOS_MODULE_INDEX DPModule
 
                 DPSwingRegValue.Value = 0;
                 DPSwingRegValue.SW_swing_SW_PP_SW_post_cursor_load_index = 5;
-                DPSwingRegValue.DP1_SW_swing = bCne001 ? 0x20 : 0x30;
+                if((pcbe->SVID == 0x17AA) && (pcbe->SSID == 0x3521) && (ClockFreq < 2000000))
+                {
+                    DPSwingRegValue.DP1_SW_swing = bCne001 ? 0x4 : 0x30;
+                }
+                else
+                {
+                    DPSwingRegValue.DP1_SW_swing = bCne001 ? 0x20 : 0x30;
+                }
                 DPSwingRegValue.DP1_SW_pp = 0;
                 DPSwingRegValue.DP1_SW_post_cursor = 0;
                 
@@ -1519,14 +1531,22 @@ CBIOS_VOID cbPHY_DP_DualModeOnOff(PCBIOS_VOID pvcbe, CBIOS_MODULE_INDEX DPModule
                 DPSwingRegValue.DP1_SW_pp = 0;
                 if (bCne001)
                 {
-                    if (pcbe->SysBiosInfo.bLgaChip)
+                    if((pcbe->SVID == 0x17AA) && (pcbe->SSID == 0x3521))
                     {
-                        DPSwingRegValue.DP1_SW_swing = 0x24;
+                        DPSwingRegValue.DP1_SW_swing = 0x25;
+                        DPSwingRegValue.DP1_SW_pp = 1;
                     }
                     else
                     {
-                        DPSwingRegValue.DP1_SW_swing = 0x29;
-                        DPSwingRegValue.DP1_SW_pp = 2;
+                        if (pcbe->SysBiosInfo.bLgaChip)
+                        {
+                            DPSwingRegValue.DP1_SW_swing = 0x24;
+                        }
+                        else
+                        {
+                            DPSwingRegValue.DP1_SW_swing = 0x29;
+                            DPSwingRegValue.DP1_SW_pp = 2;
+                        }
                     }
                 }
                 else

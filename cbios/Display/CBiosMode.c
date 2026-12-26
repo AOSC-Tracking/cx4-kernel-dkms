@@ -144,6 +144,17 @@ static CBiosModeInfoExt AdapterModeList[] =
     1485000,
     {0},
 },
+{
+    MODE_INFO_EXT_SIZE,
+    1920,
+    1200,
+    6000,
+    MODE_COLOR_DEPTH_CAPS,
+    2592,
+    1245,
+    1932500,
+    {0},
+}
 };
 
         

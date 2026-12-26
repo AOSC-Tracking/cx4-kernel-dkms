@@ -158,7 +158,7 @@ zx_connector_detect_internal(disp_info_t *disp_info, zx_connector_t *zx_connecto
 
         if(zx_connector->edid_overrd)
         {
-#if DRM_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)   
+#if DRM_VERSION_CODE >= KERNEL_VERSION(6, 2, 0)
             drm_edid_connector_update(&zx_connector->base_connector, NULL);
 #endif
             disp_cbios_set_edid(disp_info, output, NULL, 0);

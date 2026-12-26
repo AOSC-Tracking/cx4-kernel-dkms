@@ -22,10 +22,10 @@ struct zx_params zx_modparams __read_mostly = {
 #else
     .zx_fb = 1,
 #endif
-    .zx_pwm_mode = 0x61, /*default value, which means enable 3D auto mode, VCP/VPP manual mode            
+    .zx_pwm_mode = 0x61, /*default value, which means enable 3D auto mode, VCP/VPP manual mode
                             for chx005:
                             bit| 15     14   13  12  |11   10    9   8   |   7    6    5   4   | 3   2    1   0  |
-                               |       vpp  vcp  gfx |     vpp  vcp  gfx |       vpp  vcp  gfx |     vpp  vcp gfx| 
+                               |       vpp  vcp  gfx |     vpp  vcp  gfx |       vpp  vcp  gfx |     vpp  vcp gfx|
                                |-------manual--------|------auto---------|--------manual-------|-----auto--------|
                                |-------------pg--------------------------|--------------------cg-----------------|
                             bit15~bit12 ：  pg manual

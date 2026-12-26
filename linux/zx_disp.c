@@ -238,17 +238,51 @@ failed:
     return ret;
 }
 
+static int disp_get_edp_device(disp_info_t* disp_info)
+{
+    unsigned int  support_output = disp_info->support_output;
+    int  conn_type = CBIOS_NON_CONN;
+    int  edp_device = 0x0, output = 0x0;
+
+    while (support_output)
+    {
+        output = GET_LAST_BIT(support_output);
+        conn_type = disp_cbios_get_port_attri(disp_info, output);
+        if(conn_type == CBIOS_EDP_CONN)
+        {
+            edp_device = output;
+            break;
+        }
+
+        support_output &= (~output);
+    }
+
+    return edp_device;
+}
+
 static int disp_output_init(disp_info_t* disp_info)
 {
     unsigned int  support_output = disp_info->support_output;
     struct drm_connector* connector = NULL;
     struct drm_encoder* encoder = NULL;
     int  output, CRTMask, DP3Mask;
+    int  edp_device = 0x0;
     int  ret = 0;
+
+    edp_device = disp_get_edp_device(disp_info);
 
     while (support_output)
     {
-        output = GET_LAST_BIT(support_output);
+        if(edp_device != 0x0)
+        {
+            output = edp_device;
+            edp_device = 0;
+        }
+        else
+        {
+            output = GET_LAST_BIT(support_output);
+        }
+
         encoder = zx_drm_encoder_create(disp_info, output);
         connector = zx_drm_connector_create(disp_info, output);
         if (connector && encoder)
@@ -411,7 +445,7 @@ void zx_disp_post_shutdown(struct drm_device *dev)
         }
     }
 
-    if(disp_info->adp_info->sub_sys_id == 0x350E && 
+    if(disp_info->adp_info->sub_sys_id == 0x350E &&
        disp_info->adp_info->sub_sys_vendor_id == 0x17AA &&
        has_edp)
     {
@@ -799,8 +833,8 @@ int  disp_init_psr(disp_info_t* disp_info)
 
 void disp_set_fast_detect(disp_info_t  *disp_info)
 {
-    if(disp_info->adp_info && 
-        ((disp_info->adp_info->sub_sys_id == 0x2001) || (disp_info->adp_info->sub_sys_id == 0x2002)) && 
+    if(disp_info->adp_info &&
+        ((disp_info->adp_info->sub_sys_id == 0x2001) || (disp_info->adp_info->sub_sys_id == 0x2002)) &&
         disp_info->adp_info->sub_sys_vendor_id == 0x3A05)
     {
         zx_info("Enable fast detect for OS polling connector.\n");

@@ -58,6 +58,14 @@ void glb_init_chip_id(adapter_t *adapter, krnl_adapter_init_info_t *info)
             }
         }
 
+        if (adapter->chip_id == CHIP_CNE001)
+        {
+            if(adapter->bus_config.sub_sys_vendor_id == 0x17AA && adapter->bus_config.sub_sys_id == 0x3526)
+            {
+                info->zx_dvfs_mode = 0;
+            }
+        }
+
         if (info->zx_pwm_mode)
         {
             int zx_pwm_mode = adapter->chip_id == CHIP_CNE001 ? 0x0616 : info->zx_pwm_mode;
@@ -104,7 +112,7 @@ void glb_init_chip_id(adapter_t *adapter, krnl_adapter_init_info_t *info)
 
             /*for chx005 internal:
             bit| 23    22     21     20     19     18 |17    16     15     14   13  12 |11   10    9     8    7    6   | 5     4    3    2    1   0  |
-               | vpp1 vpp0    vcp2   vcp1   vcp0   gfx|vpp1  vpp0  vcp2  vcp1 vcp0 gfx |vpp1 vpp0  vcp2  vcp1 vcp0 gfx | vpp1 vpp0 vcp2 vcp1 vcp0 gfx| 
+               | vpp1 vpp0    vcp2   vcp1   vcp0   gfx|vpp1  vpp0  vcp2  vcp1 vcp0 gfx |vpp1 vpp0  vcp2  vcp1 vcp0 gfx | vpp1 vpp0 vcp2 vcp1 vcp0 gfx|
                |                                       0      0      0     0    0   0     0     0    0    0    0     1    1    1     1    1   1    0 |
                |---------------manual-----------------|----------------auto------------|--------------manual-----------|------------auto-------------|
                |-----------------------------------pg----------------------------------|-------------------------------cg----------------------------|
@@ -127,7 +135,7 @@ void glb_init_chip_id(adapter_t *adapter, krnl_adapter_init_info_t *info)
                 ASSIGN_PWM_MODE(vpp0, VPP0, auto);
                 ASSIGN_PWM_MODE(vpp1, VPP1, auto);
             }
-            else 
+            else
             {
 #define EXPANSION_MODE(mode) ((((mode & 0x4) ? 3 : 0 ) << 4) | (((mode & 0x2) ? 7 : 0) << 1) |  ((mode & 0x1) ? 1 : 0))
                 cg_auto_mode = EXPANSION_MODE(cg_auto_mode);

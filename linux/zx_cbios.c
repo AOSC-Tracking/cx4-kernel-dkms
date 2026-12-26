@@ -808,12 +808,12 @@ void disp_cbios_read_config_from_efuse(disp_info_t *disp_info)
     adapter_info_t* adapter_info = disp_info->adp_info;
     CBIOS_EFUSE_READBYTE_PARA efuse ={0};
     int status = CBIOS_OK;
-    
+
     efuse.Size = sizeof(efuse);
     efuse.ByteAddr = 0x71 * 4;
 
     adapter_info->vpp_efuse_value = 0;
-    
+
     if (adapter_info->chip_id == CHIP_CNE001)
     {
         status = CBiosEfuseReadByte(disp_info->cbios_ext, &efuse);
@@ -935,7 +935,7 @@ static int is_adapter_mode_valid(CBiosModeInfoExt *pmode, CBiosModeInfoExt *pref
     {
         return 0;
     }
-    
+
     if (pmode->XRes <= prefer_mode->XRes && pmode->YRes <= prefer_mode->YRes)
     {
         return 1;
@@ -979,7 +979,7 @@ int disp_cbios_merge_modes(CBiosModeInfoExt* merge_mode_list, CBiosModeInfoExt *
             adapter_index++;
             continue;
         }
-        
+
         if ((dev_mode_list[dev_index].XRes > adapter_mode_list[adapter_index].XRes) ||
             ((dev_mode_list[dev_index].XRes == adapter_mode_list[adapter_index].XRes) &&
              (dev_mode_list[dev_index].YRes > adapter_mode_list[adapter_index].YRes)))
@@ -1053,7 +1053,7 @@ int disp_cbios_cbmode_to_drmmode(disp_info_t *disp_info, int output, void* cbmod
     }
 
     drm_mode->clock = timing_attrib.PixelClock / 10;
-    drm_mode->hdisplay = timing_attrib.XRes;    
+    drm_mode->hdisplay = timing_attrib.XRes;
     drm_mode->hsync_start = timing_attrib.HorSyncStart;
     drm_mode->hsync_end = timing_attrib.HorSyncEnd;
     drm_mode->htotal = timing_attrib.HorTotal;
@@ -1840,7 +1840,7 @@ int disp_cbios_crtc_flip(disp_info_t *disp_info, zx_crtc_flip_t *arg)
         rel_psr = 1;
     }
 
-    if((!zxoldfb || (zxoldfb && !zxoldfb->obj->dumb_mapped)) 
+    if((!zxoldfb || (zxoldfb && !zxoldfb->obj->dumb_mapped))
         && (zxfb && zxfb->obj->dumb_mapped))
     {
         acq_psr = 1;
@@ -2733,7 +2733,7 @@ int psr_acquire_display(void *data, unsigned int ref_type, int wait_done)
     {
         request = 1;
     }
-    else if(psr_data->ref_count == (1 << PSR_VBLANK_REF) 
+    else if(psr_data->ref_count == (1 << PSR_VBLANK_REF)
                 && psr_op != PSR_OP_TRANS_TO_LEQ_IGA_OFF)
     {
         //previous acquire is vblank ref, psr would be requested to IGA_OFF state, current acquire is refs which require psr goto inactive state, need request again
@@ -2803,7 +2803,7 @@ static void psr_op_enable(psr_data_t *psr_data)
     {
         return;
     }
-    
+
     while(cnt < 1000)
     {
         error = disp_cbios_psrop0_1(psr_data);
@@ -2824,12 +2824,12 @@ static void psr_op_enable(psr_data_t *psr_data)
 static void psr_op_disable(psr_data_t *psr_data)
 {
     psr_data->enabled = 0;
-    
+
     if(psr_data->current_state == PSR_STATE_0_DISABLED)
     {
         return;
     }
-    
+
     if(psr_data->current_state == PSR_STATE_3_3_DCLK_OFF)
     {
         disp_cbios_psrop3_3_3_2(psr_data);
@@ -2904,9 +2904,9 @@ void psr_disable(void *data)
     if(psr_data && psr_data->enabled)
     {
         zx_mutex_lock(psr_data->psr_mutex);
-        
+
         psr_op_disable(psr_data);
-        
+
         zx_mutex_unlock(psr_data->psr_mutex);
 
         zx_info("PSR is disabled on device 0x%x!\n", psr_data->output_type);
@@ -2946,7 +2946,8 @@ static PSR_OPERATION_RESULT_T psr_op_single_step(psr_data_t* psr_data, int to_de
             disp_cbios_psrop1_2(psr_data);
             psr_data->current_state = PSR_STATE_2_TRANSITION;
         }
-        else if (psr_data->current_state == PSR_STATE_2_TRANSITION)
+
+        if (psr_data->current_state == PSR_STATE_2_TRANSITION)
         {
             cnt = 0;
             while (cnt < 40)

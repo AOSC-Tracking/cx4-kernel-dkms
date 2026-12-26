@@ -497,7 +497,7 @@ void ZX_API_CALL zx_cb_vdbgprint(int enable, unsigned int print_level, const cha
     unsigned int prefix_len = 0;
 
     UNUSED(print_level);
-    
+
     if(!enable)
     {
         return;

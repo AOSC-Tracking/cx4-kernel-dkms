@@ -990,7 +990,7 @@ void zx_hpd_irq_work_func(struct work_struct *work)
                 reset_psr = 1;
             }
         }
-      
+
         if(poll_dev)
         {
             atomic_set(&zx_conn->polling_time, HPD_DEVICE_POLL_TIME);
@@ -1395,7 +1395,7 @@ int zx_psr_work_thread(void *data)
         }
 
         zx_try_to_freeze();
-        
+
     } while(!zx_thread_should_stop());
 
     return 0;

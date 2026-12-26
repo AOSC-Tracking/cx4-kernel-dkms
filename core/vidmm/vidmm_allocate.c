@@ -726,11 +726,11 @@ static int vidmm_allocate_physical_memory(vidmm_mgr_t *mm_mgr, vidmm_allocation_
 
     if (allocation->segment_id == SEGMENT_ID_LOCAL)
     {
-        if (allocation->compress_format && 
+        if (allocation->compress_format &&
             (allocation->preferred_segment[0].segment_id == mm_mgr->paging_segment_id ||
             allocation->preferred_segment[1].segment_id == mm_mgr->paging_segment_id ||
             allocation->preferred_segment[2].segment_id == mm_mgr->paging_segment_id))
-        { 
+        {
             zx_debug("allocate in local but prefer in pcie! paging out may not paging in local! compress is not allowed in snoop!\
                 debug_gid=0x%08x prefer0=0x%x prefer1=0x%x prefer2=0x%x compress_format=0x%x \n",
                 allocation->debug_gid, allocation->preferred_segment[0].segment_id, allocation->preferred_segment[1].segment_id,

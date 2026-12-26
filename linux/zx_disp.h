@@ -240,7 +240,7 @@ typedef enum _PSR_OPERATION
     PSR_OP_NONE = 0x00,
     PSR_OP_TRANS_TO_INACTIVE = 0x1,
     PSR_OP_TRANS_TO_ACTIVE = 0x2,
-    PSR_OP_TRANS_TO_LEQ_IGA_OFF = 0x4,   //psr state less or equal to IGA_OFF is ok, it's used for vblank ref which just need enable DCLK/vblank 
+    PSR_OP_TRANS_TO_LEQ_IGA_OFF = 0x4,   //psr state less or equal to IGA_OFF is ok, it's used for vblank ref which just need enable DCLK/vblank
 } PSR_OPERATION;
 
 typedef enum _PSR_REFERENCE
