@@ -290,7 +290,11 @@ typedef struct
 
 typedef struct
 {
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+    struct drm_atomic_commit base_ato_state;
+#else
     struct drm_atomic_state base_ato_state;
+#endif
 }zx_ato_state_t;
 
 #endif

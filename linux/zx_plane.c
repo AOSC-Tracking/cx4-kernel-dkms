@@ -300,7 +300,9 @@ static int zx_plane_atomic_set_property(struct drm_plane *plane,
     return ret;
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static int zx_plane_atomic_check(struct drm_plane *plane, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
 static int zx_plane_atomic_check(struct drm_plane *plane, struct drm_atomic_state *state)
 #else
 static int zx_plane_atomic_check(struct drm_plane *plane, struct drm_plane_state *new_state)
@@ -516,7 +518,9 @@ static void zx_plane_atomic_update_internal(struct drm_plane *plane,  struct drm
     }
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_plane_atomic_update(struct drm_plane* plane, struct drm_atomic_commit* state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
 static void zx_plane_atomic_update(struct drm_plane* plane, struct drm_atomic_state* state)
 #else
 static void zx_plane_atomic_update(struct drm_plane* plane, struct drm_plane_state* old_state)
@@ -564,7 +568,9 @@ static void zx_plane_atomic_update(struct drm_plane* plane, struct drm_plane_sta
     zx_plane_atomic_update_internal(plane, old_state, new_state);
 }
 
-#if DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
+#if DRM_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)
+static void zx_plane_atomic_disable(struct drm_plane *plane, struct drm_atomic_commit *state)
+#elif DRM_VERSION_CODE >= KERNEL_VERSION(5, 13, 0)
 static void zx_plane_atomic_disable(struct drm_plane *plane, struct drm_atomic_state *state)
 #else
 static void zx_plane_atomic_disable(struct drm_plane *plane, struct drm_plane_state *old_state)
